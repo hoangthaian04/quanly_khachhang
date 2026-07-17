@@ -12,7 +12,7 @@
             <div class="card-body">
                 <h5 class="card-title">Giày Sneaker X Đỏ</h5>
                 <p class="card-text text-danger fw-bold fs-5">1,200,000đ</p>
-                <div class="d-flex justify-content-between">
+                <div class="d-flex justify-content-between gap-2 flex-wrap">
                     <button class="btn btn-primary btn-sm"><i class="bi bi-cart-plus"></i> Đặt hàng ngay</button>
                     <button class="btn btn-outline-danger btn-sm" onclick="alert('Đã xóa khỏi wishlist tĩnh!')"><i class="bi bi-trash"></i> Xóa</button>
                 </div>

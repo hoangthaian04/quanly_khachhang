@@ -50,9 +50,11 @@ body {
 }
 .auth-card {
     width: 400px;
+    max-width: 100%;
 }
 .auth-card-reg {
     width: 450px;
+    max-width: 100%;
 }
 
 

@@ -75,7 +75,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title">Lịch sử giao dịch & hành vi - Nguyễn Văn A</h5>
-        <button type="button" class="btn-close" data-bs-toggle="modal" data-bs-target="#detailA"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
          <p><strong>Sản phẩm đã mua:</strong> Giày Sneaker X (x5), Áo thun Basic (x3), Kính mát (x1)</p>
