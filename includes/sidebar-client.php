@@ -23,9 +23,9 @@
         </li>
     </ul>
     <hr class="border-secondary">
-    <div class="dropdown">
-        <a href="../admin/index.php" class="btn btn-outline-info btn-sm w-100">
-            <i class="bi bi-shield-lock me-1"></i> Sang Admin Portal
+    <div>
+        <a href="login.php" class="btn btn-outline-light btn-sm w-100">
+            <i class="bi bi-box-arrow-right me-1"></i> Đăng xuất
         </a>
     </div>
 </div>
