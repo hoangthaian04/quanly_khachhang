@@ -2,6 +2,7 @@
 /.env.*
 /vendor/
 /node_modules/
+/storage/sessions/
 
 *.log
 *.tmp

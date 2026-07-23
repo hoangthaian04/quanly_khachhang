@@ -12,9 +12,7 @@
           crossorigin="anonymous">
           
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
-          rel="stylesheet"
-          integrity="sha384-T79G22q01Ji+87Mee7Q7f1m60g8e1y517m76qGsmb6Ems51z53a7bVp6hL6B9q1M"
-          crossorigin="anonymous">
+          rel="stylesheet">
     
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>

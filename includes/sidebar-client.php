@@ -24,7 +24,7 @@
     </ul>
     <hr class="border-secondary">
     <div>
-        <a href="login.php" class="btn btn-outline-light btn-sm w-100">
+        <a href="logout.php" class="btn btn-outline-light btn-sm w-100">
             <i class="bi bi-box-arrow-right me-1"></i> Đăng xuất
         </a>
     </div>

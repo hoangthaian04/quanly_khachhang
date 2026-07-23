@@ -1,5 +1,39 @@
-<?php include_once '../includes/header.php'; ?>
-<?php include_once '../includes/sidebar-admin.php'; ?>
+<?php
+include_once __DIR__ . '/../includes/auth.php';
+include_once __DIR__ . '/../includes/helpers.php';
+require_admin();
+
+$newCustomers = (int) db()->query(
+    "SELECT COUNT(*) FROM customers
+     WHERE role = 'customer' AND MONTH(created_at) = MONTH(CURDATE()) AND YEAR(created_at) = YEAR(CURDATE())"
+)->fetchColumn();
+
+$totalRevenue = (float) db()->query(
+    "SELECT COALESCE(SUM(total_amount), 0) FROM orders WHERE status = 'Completed'"
+)->fetchColumn();
+
+$topCustomers = db()->query(
+    "SELECT c.fullname, r.rank_name, COALESCE(SUM(o.total_amount), 0) AS total_spent
+     FROM customers c
+     LEFT JOIN ranks r ON r.id = c.rank_id
+     LEFT JOIN orders o ON o.customer_id = c.id AND o.status = 'Completed'
+     WHERE c.role = 'customer'
+     GROUP BY c.id, c.fullname, r.rank_name
+     ORDER BY total_spent DESC
+     LIMIT 5"
+)->fetchAll();
+
+$registrations = db()->query(
+     "SELECT DATE_FORMAT(created_at, '%m/%Y') AS month_label, COUNT(*) AS total
+     FROM customers
+     WHERE role = 'customer'
+     GROUP BY YEAR(created_at), MONTH(created_at), month_label
+     ORDER BY YEAR(created_at) DESC, MONTH(created_at) DESC
+     LIMIT 6"
+)->fetchAll();
+?>
+<?php include_once __DIR__ . '/../includes/header.php'; ?>
+<?php include_once __DIR__ . '/../includes/sidebar-admin.php'; ?>
 
 <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
     <h1 class="h2"><i class="bi bi-graph-up text-primary"></i> Hệ thống Báo cáo Thống kê</h1>
@@ -11,7 +45,7 @@
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <h6 class="text-muted mb-1 small fw-semibold">Khách đăng ký mới (Tháng này)</h6>
-                    <h3 class="mb-0 fw-bold text-primary">+240</h3>
+                    <h3 class="mb-0 fw-bold text-primary">+<?= $newCustomers ?></h3>
                 </div>
                 <i class="bi bi-person-plus fs-1 text-secondary opacity-50"></i>
             </div>
@@ -23,7 +57,7 @@
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <h6 class="text-muted mb-1 small fw-semibold">Doanh số tích lũy</h6>
-                    <h3 class="mb-0 fw-bold text-dark">184,000,000đ</h3>
+                    <h3 class="mb-0 fw-bold text-dark"><?= money_vnd($totalRevenue) ?></h3>
                 </div>
                 <i class="bi bi-cash-coin fs-1 text-secondary opacity-50"></i>
             </div>
@@ -45,16 +79,13 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>Nguyễn Văn A</td>
-                            <td><span class="badge badge-diamond">Kim Cương</span></td>
-                            <td class="fw-bold">45,300,000đ</td>
-                        </tr>
-                        <tr>
-                            <td>Trần Thị B</td>
-                            <td><span class="badge badge-gold">Hạng Vàng</span></td>
-                            <td class="fw-bold">28,900,000đ</td>
-                        </tr>
+                        <?php foreach ($topCustomers as $customer): ?>
+                            <tr>
+                                <td><?= e($customer['fullname']) ?></td>
+                                <td><span class="badge <?= rank_badge_class($customer['rank_name']) ?>"><?= e($customer['rank_name']) ?></span></td>
+                                <td class="fw-bold"><?= money_vnd($customer['total_spent']) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
                     </tbody>
                 </table>
             </div>
@@ -66,18 +97,16 @@
             <div class="card-header bg-white fw-bold py-3"><i class="bi bi-calendar-event"></i> Thống kê Đăng ký theo thời gian</div>
             <div class="card-body">
                 <ul class="list-group list-group-flush">
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Tháng 07/2026</span>
-                        <span class="badge bg-primary rounded-pill">120 khách</span>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <span>Tháng 06/2026</span>
-                        <span class="badge bg-light text-secondary rounded-pill">95 khách</span>
-                    </li>
+                    <?php foreach ($registrations as $row): ?>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>Tháng <?= e($row['month_label']) ?></span>
+                            <span class="badge bg-primary rounded-pill"><?= (int) $row['total'] ?> khách</span>
+                        </li>
+                    <?php endforeach; ?>
                 </ul>
             </div>
         </div>
     </div>
 </div>
 
-<?php include_once '../includes/footer.php'; ?>
+<?php include_once __DIR__ . '/../includes/footer.php'; ?>
