@@ -12,11 +12,12 @@ min_spend = VALUES(min_spend),
 discount_percent = VALUES(discount_percent);
 
 INSERT INTO customers (id, fullname, email, password, phone, address, rank_id, points, status, created_at) VALUES
-(1, 'Nguyễn Văn A', 'vana@gmail.com', '$2y$10$/4j8IHLQ7YHxcKJUbmBZluE7ns6TYcUbJXkByMFlgsxEfPWg9Oc2W', '0901234567', '123 Đường Láng, Đống Đa, Hà Nội', 4, 520, 1, '2025-07-12 09:00:00'),
-(2, 'Trần Thị B', 'tranthib@gmail.com', '$2y$10$/4j8IHLQ7YHxcKJUbmBZluE7ns6TYcUbJXkByMFlgsxEfPWg9Oc2W', '0912345678', '45 Nguyễn Trãi, Thanh Xuân, Hà Nội', 3, 310, 1, '2026-06-03 10:30:00'),
-(3, 'Lê Minh C', 'leminhc@gmail.com', '$2y$10$/4j8IHLQ7YHxcKJUbmBZluE7ns6TYcUbJXkByMFlgsxEfPWg9Oc2W', '0923456789', '88 Cầu Giấy, Hà Nội', 2, 120, 1, '2026-07-01 14:20:00')
+(1, 'Nguyễn Văn A', 'vana@gmail.com', '$2y$10$/4j8IHLQ7YHxcKJUbmBZluE7ns6TYcUbJXkByMFlgsxEfPWg9Oc2W', '0901234567', '123 Đường Láng, Đống Đa, Hà Nội', 1, 2450, 1, '2025-07-12 09:00:00'),
+(2, 'Trần Thị B', 'tranthib@gmail.com', '$2y$10$/4j8IHLQ7YHxcKJUbmBZluE7ns6TYcUbJXkByMFlgsxEfPWg9Oc2W', '0912345678', '45 Nguyễn Trãi, Thanh Xuân, Hà Nội', 1, 1800, 1, '2026-06-03 10:30:00'),
+(3, 'Lê Minh C', 'leminhc@gmail.com', '$2y$10$/4j8IHLQ7YHxcKJUbmBZluE7ns6TYcUbJXkByMFlgsxEfPWg9Oc2W', '0923456789', '88 Cầu Giấy, Hà Nội', 1, 0, 1, '2026-07-01 14:20:00')
 ON DUPLICATE KEY UPDATE
 fullname = VALUES(fullname),
+email = VALUES(email),
 phone = VALUES(phone),
 address = VALUES(address),
 rank_id = VALUES(rank_id),
@@ -35,10 +36,10 @@ category = VALUES(category),
 image_url = VALUES(image_url);
 
 INSERT INTO orders (id, customer_id, order_date, total_amount, points_earned, status, shipping_address) VALUES
-(1, 1, '2026-07-12 08:30:00', 1200000, 12, 'Shipping', '123 Đường Láng, Đống Đa, Hà Nội'),
-(2, 1, '2026-06-18 15:45:00', 2450000, 24, 'Completed', '123 Đường Láng, Đống Đa, Hà Nội'),
-(3, 2, '2026-07-05 11:10:00', 1800000, 18, 'Completed', '45 Nguyễn Trãi, Thanh Xuân, Hà Nội'),
-(4, 3, '2026-07-14 16:00:00', 890000, 8, 'Pending', '88 Cầu Giấy, Hà Nội')
+(1, 1, '2026-07-12 08:30:00', 1200000, 1200, 'Shipping', '123 Đường Láng, Đống Đa, Hà Nội'),
+(2, 1, '2026-06-18 15:45:00', 2450000, 2450, 'Completed', '123 Đường Láng, Đống Đa, Hà Nội'),
+(3, 2, '2026-07-05 11:10:00', 1800000, 1800, 'Completed', '45 Nguyễn Trãi, Thanh Xuân, Hà Nội'),
+(4, 3, '2026-07-14 16:00:00', 890000, 890, 'Pending', '88 Cầu Giấy, Hà Nội')
 ON DUPLICATE KEY UPDATE
 customer_id = VALUES(customer_id),
 order_date = VALUES(order_date),
